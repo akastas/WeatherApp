@@ -1,0 +1,87 @@
+.hero {
+    flex: 1;
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    min-height: 320px;
+}
+
+/* Rain effect overlay */
+.hero-weather-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.hero-weather-fx::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom, transparent, var(--text-tertiary) 50%, transparent);
+    background-size: 2px 40px;
+    background-repeat: repeat;
+    opacity: 0.1;
+    animation: rainFall 0.8s linear infinite;
+    transform: rotate(15deg) scale(1.5);
+}
+
+@keyframes rainFall {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 10px 100vh;
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: auto;
+}
+
+.hero-body {
+    margin-top: auto;
+}
+
+.current-temp {
+    font-size: 96px;
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+}
+
+.current-desc {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.current-desc span {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
